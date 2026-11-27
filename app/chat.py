@@ -8,25 +8,35 @@ load_dotenv()
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables.history import RunnableWithMessageHistory
-from langchain_core.chat_history import BaseChatMessageHistory
-from langchain_community.chat_message_histories import ChatMessageHistory
+# from langchain_core.chat_history import BaseChatMessageHistory
+# from langchain_community.chat_message_histories import ChatMessageHistory
+# from langchain_community.chat_message_histories import PostgresChatMessageHistory
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains.retrieval import create_retrieval_chain
 from langchain.chains.history_aware_retriever import create_history_aware_retriever
+
 from app.retrieval.vectorstore import get_vectorstore
+from app.memory.postgres_chat_history import PostgresChatMessageHistory
 
 llm = ChatOpenAI(model="gpt-4o", temperature=0)
 
+# This got deleted because we are using PostgreSQL instead of RAM
 #store sessions in memory (dict)
-session_store: dict[str, BaseChatMessageHistory] = {}
+# session_store: dict[str, BaseChatMessageHistory] = {}
 
-def get_session_history(session_id: str) -> BaseChatMessageHistory:
+# def get_session_history(session_id: str) -> BaseChatMessageHistory:
+#     """
+#     Return chat history for a session, create if not exists
+#     """
+#     if session_id not in session_store:
+#         session_store[session_id] = ChatMessageHistory()
+#     return session_store[session_id]
+
+def get_session_history(session_id: str) -> PostgresChatMessageHistory:
     """
-    Return chat history for a session, create if not exists
+    Return persistent chat history from PostgreSQL
     """
-    if session_id not in session_store:
-        session_store[session_id] = ChatMessageHistory()
-    return session_store[session_id]
+    return PostgresChatMessageHistory(session_id)
 
 def build_chain(source_file: str | None = None, subject: str | None = None):
     """

@@ -12,28 +12,31 @@ load_dotenv()
 import json
 from app.chat import build_chain, ask
 
-# Load questions
+# Load questions/datasets
 with open("eval/questions.json") as f:
     questions = json.load(f)
 
-# Build one chain per unique source file
+# Build one chain per unique source_file (PDF)
 chains = {}
 for q in questions:
     name = q["source_file"]
     if name not in chains:
         chains[name] = build_chain(source_file=name)
 
-# Run evaluation
+# Initialize evaluation's variable
 correct = 0
 total = len(questions)
 results = []
 
 print(f"Running {total} questions...\n")
 
+# Run each question
+
 for i, q in enumerate(questions):
     chain = chains[q["source_file"]]
     session_id = f"eval_{i}"
 
+    # Give RAG the question
     result = ask(chain, q["question"], session_id=session_id)
     answer = result["answer"].lower()
     expected = q["expected"].lower()
@@ -42,6 +45,7 @@ for i, q in enumerate(questions):
     if is_correct:
         correct += 1
 
+    # Save the answer for each question
     results.append({
         "question": q["question"],
         "expected": q["expected"],
@@ -50,13 +54,14 @@ for i, q in enumerate(questions):
         "sources": result["sources"],
     })
 
+    # Print the status
     status = "PASS" if is_correct else "FAIL"
     print(f"[{status}] Q{i+1}: {q['question']}")
     if not is_correct:
         print(f"       Expected: {q['expected']}")
         print(f"       Got:      {result['answer'][:100]}")
 
-# Summary
+# Summary, calculate the accuracy
 accuracy = correct / total * 100
 print(f"\n{'─'*50}")
 print(f"Accuracy: {correct}/{total} = {accuracy:.1f}%")

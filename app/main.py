@@ -238,7 +238,7 @@ with st.sidebar:
             
 
         # --- Rename Conversation ---
-        with st.expander("✏️ Rename Conversation"):
+        with st.expander("Rename Conversation"):
             current_session_name = session_name_by_id.get(
                 selected_session_id,
                 "New conversation"
@@ -277,7 +277,7 @@ with st.sidebar:
             )
 
             if st.button(
-                "🗑️ Delete selected conversation",
+                "Delete selected conversation",
                 disabled=not confirm_delete,
                 use_container_width=True,
                 key=f"delete_button_{selected_session_id}",

@@ -61,3 +61,6 @@ postgres_data/
 eval/results.json
 # Uploaded documents
 data/uploads/
+
+# Database backups
+backups/

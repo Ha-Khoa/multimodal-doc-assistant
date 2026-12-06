@@ -1,122 +1,243 @@
+
 [
   {
-    "question": "What is Khoa's GPA?",
-    "expected": "2.3",
-    "source_file": "career-report-khoa copy.pdf",
-    "type": "factual"
+    "id": "CV_001",
+    "question": "Which deep learning and computer vision frameworks or libraries are listed in the candidate's technical skills?",
+    "expected": "PyTorch, TensorFlow, YOLO and OpenCV",
+    "keywords": ["PyTorch", "TensorFlow", "YOLO", "OpenCV"],
+    "source_file": "xuanhakhoabui_cv.pdf",
+    "type": "factual",
+    "evidence": {
+      "page": 1,
+      "text": "Tools & Frameworks: PyTorch, LangChain, YOLO, OpenCV ... TensorFlow"
+    }
   },
   {
-    "question": "What internship did Khoa complete?",
-    "expected": "Saltlux",
-    "source_file": "career-report-khoa copy.pdf",
-    "type": "factual"
+    "id": "CV_002",
+    "question": "How did the candidate track billiard balls in the video analysis pipeline developed at Saltlux?",
+    "expected": "The pipeline mapped ball positions to a 16x32 grid and used ID matching for ball tracking",
+    "keywords": ["16x32", "grid", "ID matching", "ball tracking"],
+    "source_file": "xuanhakhoabui_cv.pdf",
+    "type": "technical",
+    "evidence": {
+      "page": 1,
+      "text": "Zuordnung der Ballpositionen zu einem 16x32-Raster, ID-Matching für Ball-Tracking."
+    }
   },
   {
-    "question": "What computer vision framework did Khoa use at his internship?",
-    "expected": "YOLO",
-    "source_file": "career-report-khoa copy.pdf",
-    "type": "factual"
+    "id": "CV_003",
+    "question": "What approach did the candidate use to train and compare YOLO11 segmentation models for billiard table detection?",
+    "expected": "The candidate used an existing dataset of approximately 9,000 video frames, with image sizes of 640 and 960 pixels, and optimized batch size and dataloader under GPU memory constraints",
+    "keywords": ["YOLO11", "9,000 video frames", "640", "960", "batch size", "dataloader", "GPU memory"],
+    "source_file": "xuanhakhoabui_cv.pdf",
+    "type": "technical",
+    "evidence": {
+      "page": 1,
+      "text": "Training und Vergleich von YOLO11-Segmentierungsmodellen ... rund 9.000 Videoframes; Bildgrößen 640 und 960 px; Batchgröße und Dataloader unter GPU-Speichergrenzen optimiert."
+    }
   },
   {
-    "question": "What is Javier's GPA?",
-    "expected": "1.7",
-    "source_file": "javier-briceno.pdf",
-    "type": "factual"
+    "id": "CV_004",
+    "question": "How does the Multimodal Document Assistant process and retrieve information from PDF documents?",
+    "expected": "It uses an ETL ingestion pipeline with PyMuPDF and GPT-4o Vision, stores document chunks and metadata in PostgreSQL/pgvector with an HNSW index, and uses a history-aware retriever",
+    "keywords": ["PyMuPDF", "GPT-4o Vision", "PostgreSQL", "pgvector", "HNSW", "metadata", "history-aware retriever"],
+    "source_file": "xuanhakhoabui_cv.pdf",
+    "type": "technical",
+    "evidence": {
+      "page": 1,
+      "text": "Ingestion-Pipeline (ETL) mit PyMuPDF, GPT-4o Vision; Speicherung in PostgreSQL/pgvector (HNSW-Index) mit Metadaten; History-aware Retriever."
+    }
   },
   {
-    "question": "What workflow tool does Javier use for ETL pipelines?",
-    "expected": "n8n",
-    "source_file": "javier-briceno.pdf",
-    "type": "factual"
+    "id": "CV_005",
+    "question": "What technologies did the candidate use for frontend and backend development in the Fabrik-Management-Spiel team project?",
+    "expected": "Angular and TypeScript for the frontend, and C# with ASP.NET REST API and PostgreSQL for the backend",
+    "keywords": ["Angular", "TypeScript", "C#", "ASP.NET REST API", "PostgreSQL"],
+    "source_file": "xuanhakhoabui_cv.pdf",
+    "type": "technical",
+    "evidence": {
+      "page": 1,
+      "text": "Angular-Frontend (TypeScript) und Mitarbeit an der ASP.NET-REST-API (C#) mit PostgreSQL."
+    }
   },
   {
-    "question": "What is the main idea of k-nearest neighbor classification?",
-    "expected": "similar",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "conceptual"
+    "id": "EU_001",
+    "question": "How many people aged 25-64 were employed in science and technology in the EU in 2025?",
+    "expected": "Over 74.8 million people",
+    "keywords": ["74.8 million", "25-64", "2025"],
+    "source_file": "eurostat_hrst_2025.pdf",
+    "type": "numerical",
+    "evidence": {
+      "page": 1,
+      "text": "In 2025, over 74.8 million people aged from 25 to 64 were employed in science and technology in the EU."
+    }
   },
   {
-    "question": "What are the three assumptions of kNN?",
-    "expected": "similar",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "conceptual"
+    "id": "EU_002",
+    "question": "How many people aged 15-74 and aged 25-64 were employed in science and technology in the EU in 2025?",
+    "expected": "81.6 million people aged 15-74 and 74.8 million people aged 25-64",
+    "keywords": ["81.6 million", "74.8 million", "15-74", "25-64"],
+    "source_file": "eurostat_hrst_2025.pdf",
+    "type": "numerical_comparison",
+    "evidence": {
+      "page": 3,
+      "text": "Over 81.6 million people ... aged from 15 to 74 ... Within this 81.6 million, 74.8 million people were in the 25 to 64 age group."
+    }
   },
   {
-    "question": "According to the kNN slides, what is the formula for the rule of thumb for k?",
-    "expected": "rule of thumb",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "factual"
+    "id": "EU_003",
+    "question": "What percentage of people employed in science and technology occupations in the EU were professionals in 2025?",
+    "expected": "60.1%",
+    "keywords": ["60.1%", "professionals"],
+    "source_file": "eurostat_hrst_2025.pdf",
+    "type": "numerical",
+    "evidence": {
+      "page": 3,
+      "text": "From this broad group 60.1% were 'professionals'."
+    }
   },
   {
-    "question": "What does the kNN algorithm return after computing distances?",
-    "expected": "majority",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "factual"
+    "id": "EU_004",
+    "question": "According to the Canberra Manual, what are the two conditions that define human resources in science and technology (HRST)?",
+    "expected": "People must fulfil at least one of two conditions: having successfully completed a university-level education (HRSTE), or being employed in a science and technology occupation as professionals or technicians and associate professionals (HRSTO)",
+    "keywords": ["HRSTE", "HRSTO", "university-level education", "professionals", "technicians and associate professionals"],
+    "source_file": "eurostat_hrst_2025.pdf",
+    "type": "conceptual",
+    "evidence": {
+      "page": 10,
+      "text": "The Manual defines human resources in science and technology as persons fulfilling at least one of the following two conditions: human resources in terms of education (HRSTE); human resources in terms of occupation (HRSTO)."
+    }
   },
   {
-    "question": "What is the difference between kNN for classification and kNN for regression?",
-    "expected": "output",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "conceptual"
+    "id": "EU_005",
+    "question": "How many people aged 45-64 were employed in science and technology occupations in the EU in 2025, and what percentage did they represent?",
+    "expected": "More than 34.3 million people, representing 45.9%",
+    "keywords": ["34.3 million", "45.9%", "45-64", "senior HRST"],
+    "source_file": "eurostat_hrst_2025.pdf",
+    "type": "numerical",
+    "evidence": {
+      "page": 5,
+      "text": "More than 34.3 million were 'senior' HRST by occupation, i.e. between 45 and 64 years old. This corresponds to 45.9%."
+    }
   },
   {
-    "question": "Is k a hyperparameter that can be learned?",
-    "expected": "not",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "factual"
+    "id": "LLM_001",
+    "question": "What are the two main approaches proposed in the paper to improve LLM-as-a-Judge evaluation?",
+    "expected": "A training-free approach that automatically generates dataset-specific and instance-specific evaluation rubrics, and a preference fine-tuning approach that improves a rubric generator using meta-judge feedback",
+    "keywords": ["training-free", "dataset-specific", "instance-specific", "preference fine-tuning", "meta-judge"],
+    "source_file": "llm_evaluation_rubrics.pdf",
+    "type": "conceptual",
+    "evidence": {
+      "page": 1,
+      "text": "Our training-free method generates rubrics at dataset-specific and instance-specific granularities. We further present a method that iteratively fine-tunes a rubric generator model via meta-judge reward signals."
+    }
   },
   {
-    "question": "What does the scatter plot on slide 3 show?",
-    "expected": "Study Time",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "visual"
+    "id": "LLM_002",
+    "question": "What is the difference between dataset-specific and instance-specific evaluation rubrics?",
+    "expected": "A dataset-specific rubric is a fixed evaluation instruction applied uniformly to all instances in a benchmark. An instance-specific rubric is generated separately for each individual instance and contains criteria tailored to that instance.",
+    "keywords": ["dataset-specific", "instance-specific", "fixed evaluation instruction", "individual instance", "tailored criteria"],
+    "source_file": "llm_evaluation_rubrics.pdf",
+    "type": "conceptual_comparison",
+    "evidence": {
+      "page": 3,
+      "text": "A dataset-specific rubric defines a fixed evaluation instruction applied uniformly to all instances within a benchmark. An instance-specific rubric is generated for each individual instance."
+    }
   },
   {
-    "question": "In the classification table on slide 2, what is the salary category of student 4223?",
-    "expected": "High",
-    "source_file": "ciss-IS-02-ml-1 (knn).pdf",
-    "type": "visual"
+    "id": "LLM_003",
+    "question": "How do pairwise and pointwise evaluation differ in the LLM-as-a-Judge framework?",
+    "expected": "Pairwise evaluation compares two candidate responses and selects the preferred one. Pointwise evaluation assesses a single response and assigns it a numerical score.",
+    "keywords": ["pairwise", "two candidate responses", "preferred response", "pointwise", "single response", "numerical score"],
+    "source_file": "llm_evaluation_rubrics.pdf",
+    "type": "conceptual_comparison",
+    "evidence": {
+      "page": 3,
+      "text": "Pairwise Evaluation: Given an instance input and two candidate responses, the judge model decides which response is preferred. Pointwise Evaluation: Given an instance input and a single response, the judge model produces a scalar score."
+    }
   },
   {
-    "question": "What does the map function do in Python?",
-    "expected": "function",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "conceptual"
+    "id": "LLM_004",
+    "question": "What are the five steps of the paper's annotation-free preference learning pipeline for improving a rubric generator?",
+    "expected": "Generate diverse rubric candidates, evaluate them using a meta-judge, construct preference pairs, fine-tune the rubric generator using Direct Preference Optimization (DPO), and repeat the process iteratively using the updated generator.",
+    "keywords": ["rubric candidates", "meta-judge", "preference pairs", "DPO", "Direct Preference Optimization", "iterative training"],
+    "source_file": "llm_evaluation_rubrics.pdf",
+    "type": "technical_process",
+    "evidence": {
+      "page": 4,
+      "text": "The training pipeline proceeds in five steps: (1) generate diverse rubric candidates, (2) score them using a meta-judge, (3) construct preference pairs, (4) fine-tune the generator with Direct Preference Optimization (DPO), and (5) iterate by using the fine-tuned model as the new base generator."
+    }
   },
   {
-    "question": "What does the reduce function do in Python?",
-    "expected": "reduce",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "conceptual"
+    "id": "LLM_005",
+    "question": "What are two limitations of the proposed rubric generation and preference learning approach?",
+    "expected": "It requires multiple LLM calls per evaluation instance, increasing computational cost, and its preference learning procedure relies on a capable meta-judge to collect reliable reward signals.",
+    "keywords": ["multiple LLM calls", "computational cost", "capable meta-judge", "reward signals"],
+    "source_file": "llm_evaluation_rubrics.pdf",
+    "type": "analytical",
+    "evidence": {
+      "page": 9,
+      "text": "Our approach requires multiple LLM calls per evaluation instance ... The preference learning procedure relies on a capable meta-judge for reward signal collection."
+    }
   },
   {
-    "question": "What does filter return when a function evaluates to False for an element?",
-    "expected": "does not include",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "conceptual"
+    "id": "T2_001",
+    "question": "How many question-context-answer (QCA) triples and real-world financial documents does T2-RAGBench contain?",
+    "expected": "23,088 QCA triples and 7,318 real-world financial documents",
+    "keywords": ["23,088", "7,318", "QCA triples", "financial documents"],
+    "source_file": "t2_benchmark_for_evaluating_rag.pdf",
+    "type": "numerical",
+    "evidence": {
+      "page": 2,
+      "text": "Our benchmark comprises three subsets extracted from existing datasets, totaling 23,088 question-context-answer (QCA) triples and 7,318 real-world financial documents."
+    }
   },
   {
-    "question": "What is currying in Python functional programming?",
-    "expected": "arguments",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "conceptual"
+    "id": "T2_002",
+    "question": "What makes a question context-independent in T2-RAGBench, and why is this important for RAG evaluation?",
+    "expected": "A context-independent question has exactly one correct answer even without access to its context. This is important because RAG systems must identify the unique ground-truth document containing the answer instead of relying on a context that is already provided.",
+    "keywords": ["exactly one correct answer", "without access to context", "ground-truth document", "RAG evaluation"],
+    "source_file": "t2_benchmark_for_evaluating_rag.pdf",
+    "type": "conceptual",
+    "evidence": {
+      "page": 4,
+      "text": "A question is considered context-independent if it has exactly one correct answer, even without access to C."
+    }
   },
   {
-    "question": "What Python module provides the partial function?",
-    "expected": "functools",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "factual"
+    "id": "T2_003",
+    "question": "What are the two main stages of the task formulation in T2-RAGBench?",
+    "expected": "Retrieval selects the top-n most relevant context entities from the corpus for a given question. Answer Extraction uses a language model to generate an answer by reasoning over the retrieved text and tables.",
+    "keywords": ["Retrieval", "top-n", "context entities", "Answer Extraction", "language model", "text and tables"],
+    "source_file": "t2_benchmark_for_evaluating_rag.pdf",
+    "type": "technical_process",
+    "evidence": {
+      "page": 3,
+      "text": "The task is divided into two stages: Retrieval and Answer Extraction."
+    }
   },
   {
-    "question": "What is the formula shown for reduce in the slides?",
-    "expected": "f(f(f",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "visual"
+    "id": "T2_004",
+    "question": "How does the Number Match metric evaluate numerical answers in T2-RAGBench?",
+    "expected": "It compares the absolute predicted and ground-truth numerical values using a relative tolerance. It allows minor rounding deviations and differences in magnitude scale, so numerically equivalent answers can still be considered correct.",
+    "keywords": ["Number Match", "relative tolerance", "rounding errors", "magnitude scaling"],
+    "source_file": "t2_benchmark_for_evaluating_rag.pdf",
+    "type": "conceptual_technical",
+    "evidence": {
+      "page": 3,
+      "text": "This metric ensures robustness to rounding errors and magnitude scaling."
+    }
   },
   {
-    "question": "According to the slide, what should you learn to become a better programmer?",
-    "expected": "practice",
-    "source_file": "5_map_filter_reduce_wrapup.pdf",
-    "type": "factual"
+    "id": "T2_005",
+    "question": "Which RAG method achieved the best overall performance in T2-RAGBench, and what retrieval techniques does it combine?",
+    "expected": "Hybrid BM25 achieved the best overall performance. It combines sparse lexical retrieval using BM25 with dense vector retrieval.",
+    "keywords": ["Hybrid BM25", "sparse lexical retrieval", "BM25", "dense vector retrieval"],
+    "source_file": "t2_benchmark_for_evaluating_rag.pdf",
+    "type": "analytical",
+    "evidence": {
+      "page": 6,
+      "text": "Hybrid BM25 combines sparse lexical retrieval using BM25 with dense vector retrieval."
+    }
   }
 ]

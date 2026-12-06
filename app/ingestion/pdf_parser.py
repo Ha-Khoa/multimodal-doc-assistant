@@ -9,6 +9,9 @@ from dataclasses import dataclass   # create better data container
 
 @dataclass                          #auto-generates __init__, __repr__ from field definitions
 class PageData:
+    """
+    Data structure
+    """
     source_file: str
     page_number: int
     text: str

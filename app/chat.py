@@ -107,14 +107,37 @@ def ask(chain, question: str, session_id: str = "default") -> dict:
         config={"configurable": {"session_id": session_id}},
     )
 
+    # sources = [
+    #     f"{doc.metadata.get('source_file')},"
+    #     f"page {doc.metadata.get('page_number')} "
+    #     f"[{doc.metadata.get('chunk_type')}]"
+    #     for doc in result.get("context", [])
+    # ]
+
+    # return {
+    #     "answer": result["answer"],
+    #     "sources": list(dict.fromkeys(sources)),            #deduplicate
+    # }
+
+    # Get retrieved documents
+    retrieved_docs = result.get("context", [])
+
+    # Extract source information
     sources = [
         f"{doc.metadata.get('source_file')},"
         f"page {doc.metadata.get('page_number')} "
         f"[{doc.metadata.get('chunk_type')}]"
-        for doc in result.get("context", [])
+        for doc in retrieved_docs
+    ]
+
+    # Extract actual retrieved text
+    contexts = [
+        doc.page_content
+        for doc in retrieved_docs
     ]
 
     return {
         "answer": result["answer"],
-        "sources": list(dict.fromkeys(sources)),            #deduplicate
+        "sources": list(dict.fromkeys(sources)),
+        "contexts": contexts,
     }
